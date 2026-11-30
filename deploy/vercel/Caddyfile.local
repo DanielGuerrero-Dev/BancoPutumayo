@@ -1,0 +1,19 @@
+:8080 {
+    @wallet path / /login /auth/login /auth/logout /auth/register /auth/me /transactions /accounts/* /recipient /history /history.csv /media/cards/*
+    handle @wallet {
+        reverse_proxy gateway:8000
+    }
+
+    redir /operaciones /operaciones/ 308
+    handle_path /operaciones/* {
+        @monitor path / /login /auth/login /auth/logout /auth/me /status /control/* /atam/run/* /atam/results
+        handle @monitor {
+            reverse_proxy monitor-atam-service:8004
+        }
+        respond 404
+    }
+
+    handle {
+        respond 404
+    }
+}
