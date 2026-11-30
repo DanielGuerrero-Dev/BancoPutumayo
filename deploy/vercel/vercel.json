@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://allocated-settle-decisions-phd.trycloudflare.com/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://allocated-settle-decisions-phd.trycloudflare.com/:path*"
+    }
+  ]
+}
