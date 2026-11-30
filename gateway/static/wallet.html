@@ -1,0 +1,348 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billetera · Banco Putumayo</title><meta name="application-name" content="Banco Putumayo"><meta name="description" content="Impulsando el sur, construyendo futuro">
+<style>
+:root{--ink:#123731;--muted:#54746a;--line:#cddbd2;--sea:#00694f}*{box-sizing:border-box}body{margin:0;font:16px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 85% 12%,#dfefe4,transparent 45%),#f6f7ef}header,main{max-width:1100px;margin:auto;padding:20px 5%}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.brand i{display:inline-block;width:24px;height:20px;background:repeating-linear-gradient(113deg,var(--sea) 0 5px,transparent 5px 8px);vertical-align:middle}a{color:var(--sea)}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.06em;margin:12px 0 26px}h2{font-size:22px;margin:0 0 16px}label{display:block;font-size:14px;font-weight:650;margin:14px 0 5px}input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:white;color:inherit}input,select{width:100%}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--sea)}:focus-visible{outline:3px solid #db8412;outline-offset:3px}button:disabled{opacity:.6;cursor:wait}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.box{padding:24px;background:#fffefa;border:1px solid var(--line);border-radius:20px;margin-bottom:18px}.card{position:relative;isolation:isolate;overflow:hidden;min-height:218px;background:linear-gradient(125deg,#063e36,#12674e 65%,#579169);color:white;border-radius:22px;padding:28px;box-shadow:0 15px 23px -15px #1f5747;margin-bottom:20px}.card:after,.card:before{content:"";position:absolute;z-index:-1;border:16px double #c2efb04d;border-radius:45%;width:145px;height:190px;right:-34px;top:-4px;transform:perspective(300px) rotateY(-38deg) rotateZ(31deg);box-shadow:inset 8px 3px 10px #ffffff55,8px 5px 8px #002d2644}.card:after{right:-5px;top:35px}.card strong{display:block;font-size:clamp(32px,5vw,50px);letter-spacing:-.05em;margin:9px 0 24px}.card small{color:#daefce}.primary{background:var(--sea);color:white;width:100%;margin-top:18px}.seg{display:flex;gap:5px}.seg button{flex:1;padding:8px 3px;font-size:14px}.seg [aria-pressed=true]{background:#d9efbb;border-color:#94bc77}.muted,small{color:var(--muted)}#receipt{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;overflow-wrap:anywhere}#receipt p{margin:7px 0}#notice{color:#844200}.tag{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.account{display:flex;align-items:center;gap:12px}.account select{flex:1}.account label{margin:0}@media(max-width:700px){.grid{grid-template-columns:1fr;gap:0}header,main{padding:15px}.box{padding:18px}.card{min-height:165px}}
+
+button{box-shadow:0 3px 0 #718c78,0 6px 12px -7px #173e39;transition:transform .16s,box-shadow .16s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 #718c78,0 8px 14px -7px #173e39}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #718c78}
+@media(prefers-reduced-motion:reduce){button,.card,.scene{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .4s}.card:hover{transform:perspective(850px) rotateY(-5deg) rotateX(3deg)}} .movement{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.movement small{grid-column:1/-1}.movement strong{overflow-wrap:anywhere}#moves{margin-top:16px}.card strong{font-variant-numeric:tabular-nums}
+dialog{width:min(90vw,470px);color:var(--ink);border:1px solid var(--line);border-radius:20px;background:#fffefa;padding:26px;box-shadow:0 24px 55px #163e3977}
+dialog::backdrop{background:#122f2880}dialog p{line-height:1.45}dialog .reference{overflow-wrap:anywhere;color:var(--muted);font-size:14px}
+.dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}.dialog-actions #retry{background:var(--sea);color:white}
+#balanceReason{display:block;margin-top:8px}#balanceReason:empty{display:none}
+
+.card-preview{max-width:340px;margin:0 auto 22px;padding:0 12px;perspective:850px}
+.card-toggle,.card-toggle:hover:not(:disabled),.card-toggle:active:not(:disabled){width:100%;display:block;aspect-ratio:1.62;padding:0;border:0;border-radius:5%;background:transparent;box-shadow:none;transform:none}
+.card-rotation{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateY(-7deg) rotateX(4deg);transition:transform .62s cubic-bezier(.2,.7,.2,1)}
+.card-toggle:hover .card-rotation{transform:rotateY(0) rotateX(0) translateY(-3px)}
+.card-toggle[aria-pressed=true] .card-rotation{transform:rotateY(180deg)}
+.card-face{display:block;position:absolute;inset:0;overflow:hidden;border-radius:5%;backface-visibility:hidden;box-shadow:0 11px 21px #12373149}
+.card-front{background:url('/media/cards/front') center/120.4% 109.7%}
+.card-back{transform:rotateY(180deg);background:url('/media/cards/back') center/cover}
+.card-stamp{position:absolute;top:12%;left:9%;color:#f7ebc6;font-size:clamp(16px,2.2vw,23px);letter-spacing:.09em;text-shadow:0 2px 7px #102521}
+@media(prefers-reduced-motion:reduce){.card-rotation{transition:none}.card-toggle:hover:not([aria-pressed=true]) .card-rotation{transform:none}}
+</style><header><span class="brand"><i></i> Banco Putumayo</span><button id="logout">Salir</button></header><main><h1 id="greeting">Mi billetera</h1><div class="grid"><div><div class="card"><small>Saldo simulado · COP</small><strong id="balance">Consultando…</strong><span id="owner"></span><small id="balanceReason" role="status"></small></div>
+<div class="card-preview">
+  <button id="flipCard" class="card-toggle" type="button" aria-label="Mostrar reverso de la tarjeta Banco Putumayo" aria-pressed="false">
+    <span class="card-rotation" aria-hidden="true">
+      <span class="card-face card-front"></span>
+      <span class="card-face card-back"><span class="card-stamp">BPUT</span></span>
+    </span>
+  </button>
+</div></div>
+<section class="box"><h2>Operaciones</h2><div class="seg" id="modes"></div><form id="form" novalidate><div id="to"><label for="dest">Celular del destinatario</label><input id="dest" type="tel" autocomplete="off"></div><label for="amount">Monto (COP)</label><input id="amount" placeholder="0,00" inputmode="decimal" required autocomplete="off"><button class="primary" id="submit">Transferir</button></form><p id="notice" role="status"></p><div id="receipt" hidden><h2>Comprobante · BPUT</h2><div id="details" role="status"></div></div></section></div><section class="box"><h2>Mis movimientos</h2><a id="extract" href="/history.csv" download>Descargar extracto</a><div id="moves"></div></section></main>
+<dialog id="problem" aria-labelledby="problemTitle" aria-describedby="problemReason">
+  <h2 id="problemTitle"></h2><p id="problemReason"></p>
+  <p id="problemReference" class="reference" hidden></p>
+  <form method="dialog" class="dialog-actions">
+    <button autofocus>Cerrar</button><button type="button" id="retry" hidden>Reintentar operación</button>
+  </form>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+$('flipCard').onclick = event => {
+  const card = event.currentTarget;
+  const reverse = card.getAttribute('aria-pressed') === 'false';
+  card.setAttribute('aria-pressed', String(reverse));
+  card.setAttribute('aria-label', reverse ? 'Mostrar frente de la tarjeta Banco Putumayo' : 'Mostrar reverso de la tarjeta Banco Putumayo');
+};
+const names = {A1:'Ana', A2:'Luis', A3:'Sara', A4:'Mateo', A5:'Valentina'};
+const actions = {transfer:'Transferir', deposit:'Recargar', withdraw:'Retirar'};
+const operations = {transfer:'Transferencia', deposit:'Recarga', withdraw:'Retiro'};
+const money = cents => new Intl.NumberFormat('es-CO', {
+  style:'currency', currency:'COP', minimumFractionDigits:2
+}).format(cents/100);
+
+const statusLabels = {
+  CONFIRMED:'Confirmada',
+  INSUFFICIENT_FUNDS:'Saldo insuficiente',
+  LIMIT_EXCEEDED:'Monto superior al límite',
+  REJECTED_FRAUD:'Rechazada por seguridad',
+  INVALID_AMOUNT:'Monto inválido',
+  UNKNOWN_ACCOUNT:'Cuenta no encontrada'
+};
+const rejectionReasons = {
+  INSUFFICIENT_FUNDS:'El monto supera tu saldo disponible.',
+  LIMIT_EXCEEDED:'El monto supera el límite permitido por operación.',
+  REJECTED_FRAUD:'Los controles de seguridad bloquearon la operación por el monto ingresado.',
+  INVALID_AMOUNT:'El monto debe ser mayor a $0.',
+  UNKNOWN_ACCOUNT:'La cuenta que participa en la operación ya no está disponible.'
+};
+const temporaryReasons = {
+  NO_WORKERS:'El servicio de operaciones está temporalmente fuera de línea.',
+  STATE_UNAVAILABLE:'El servicio que registra los movimientos no responde en este momento.',
+  PROCESSING_TIMEOUT:'El servicio de operaciones tardó más de lo esperado en responder.',
+  OPERATIONS_UNAVAILABLE:'El servicio de operaciones no está disponible en este momento.'
+};
+
+let mode = 'transfer';
+let accountId = null;
+let pending = null;
+let busy = false;
+
+async function request(path, options) {
+  let response;
+  try {
+    response = await fetch(path, options);
+  } catch {
+    throw Error(navigator.onLine
+      ? 'No recibimos respuesta del banco. Intenta de nuevo en unos instantes.'
+      : 'No tienes conexión a internet. Vuelve a conectarte e inténtalo de nuevo.');
+  }
+  if (response.ok) return response;
+
+  const data = await response.json().catch(() => ({}));
+  let reason;
+  if (response.status === 401) {
+    reason = 'Tu sesión terminó. Vuelve a iniciar sesión.';
+    sessionStorage.setItem('bput-session-ended', '1');
+    location.replace('/login');
+  } else if (response.status === 422) {
+    reason = path === '/recipient'
+      ? 'El celular del destinatario debe tener 10 dígitos y empezar por 3.'
+      : 'Los datos de la operación no son válidos. Revisa el monto y el destinatario.';
+  } else if (response.status === 409) {
+    reason = 'La referencia ya se usó para una operación con datos diferentes.';
+  } else if (response.status === 403) {
+    reason = 'Tu sesión no tiene acceso a esta cuenta.';
+  } else if (response.status === 429) {
+    reason = 'Estamos recibiendo muchas solicitudes. Inténtalo en unos segundos.';
+  } else if (response.status === 404) {
+    reason = path === '/recipient' ? 'Ese celular no está asociado a una billetera de Banco Putumayo.' : 'No encontramos la cuenta solicitada.';
+  } else {
+    const service = path === '/recipient' ? 'El servicio de cuentas'
+      : path.startsWith('/accounts/') ? 'El servicio de saldos'
+      : path.startsWith('/history') ? 'El servicio de movimientos' : 'El servicio del banco';
+    reason = temporaryReasons[data.code] || service+' no está disponible en este momento.';
+  }
+  throw Object.assign(Error(reason), {status:response.status});
+}
+
+async function api(path, options) {
+  return (await request(path, options)).json();
+}
+
+function post(payload) {
+  return {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)};
+}
+
+function showProblem(title, reason, transaction = null, retry = false) {
+  $('problemTitle').textContent = title;
+  $('problemReason').textContent = reason;
+  $('problemReference').hidden = !transaction;
+  $('problemReference').textContent = transaction ? 'Referencia · '+transaction.idempotency_key : '';
+  $('retry').hidden = !retry;
+  if (!$('problem').open) $('problem').showModal();
+}
+
+function updateControls() {
+  $('form').querySelectorAll('input').forEach(input => { input.disabled = busy || !!pending; });
+  Array.from($('modes').children).forEach(button => { button.disabled = busy || !!pending; });
+  $('submit').disabled = busy || !accountId;
+  $('submit').textContent = pending ? 'Reintentar operación' : actions[mode];
+  $('logout').disabled = busy;
+}
+
+function remember(transaction) {
+  pending = transaction;
+  const key = 'bput-pending:'+accountId;
+  if (transaction) sessionStorage.setItem(key, JSON.stringify(transaction));
+  else sessionStorage.removeItem(key);
+}
+
+function select(operation) {
+  mode = operation;
+  $('to').hidden = mode !== 'transfer';
+  $('receipt').hidden = true;
+  $('notice').textContent = '';
+  for (const button of $('modes').children) {
+    button.setAttribute('aria-pressed', String(mode === button.dataset.mode));
+  }
+  updateControls();
+}
+
+for (const [operation,label] of Object.entries(actions)) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.dataset.mode = operation;
+  button.onclick = () => select(operation);
+  $('modes').append(button);
+}
+
+$('form').addEventListener('input', () => { $('receipt').hidden = true; });
+
+async function balance() {
+  try {
+    const result = await api('/accounts/'+accountId);
+    $('balance').textContent = money(result.balance_cents);
+    $('balanceReason').textContent = '';
+  } catch (err) {
+    $('balance').textContent = '—';
+    $('balanceReason').textContent = err.message;
+  }
+}
+
+async function refreshHistory() {
+  try {
+    const rows = await api('/history');
+    const list = $('moves');
+    list.replaceChildren();
+    if (!rows.length) list.textContent = 'Aún no tienes movimientos.';
+    for (const row of rows.slice(0,12)) {
+      const incoming = row.destino === accountId;
+      const confirmed = row.estado === 'CONFIRMED';
+      const credit = row.operacion === 'deposit' || incoming;
+      const line = document.createElement('div');
+      line.className = 'movement';
+      const who = document.createElement('strong');
+      who.textContent = row.operacion === 'transfer'
+        ? (incoming ? 'De '+row.nombre_origen : 'Para '+row.nombre_destino)
+        : operations[row.operacion];
+      const amount = document.createElement('b');
+      amount.textContent = (confirmed ? (credit ? '+' : '−') : '')+money(row.centavos);
+      const note = document.createElement('small');
+      note.textContent = (statusLabels[row.estado] || row.estado)
+        +(row.fecha ? ' · '+new Date(row.fecha).toLocaleString('es-CO') : '');
+      line.append(who, amount, note);
+      list.append(line);
+    }
+  } catch (err) {
+    $('moves').textContent = 'No pudimos cargar tus movimientos. '+err.message;
+  }
+}
+
+function showReceipt(tx) {
+  $('details').replaceChildren();
+  const parties = names[tx.account]+(tx.destination ? ' → '+(names[tx.destination] || 'Destinatario') : '');
+  for (const text of [operations[tx.operation]+' · '+money(tx.amount_cents), parties,
+                     'Estado · Confirmada', 'Referencia · '+tx.idempotency_key]) {
+    const line = document.createElement('p');
+    line.textContent = text;
+    $('details').append(line);
+  }
+  $('receipt').hidden = false;
+}
+
+async function send(transaction) {
+  remember(transaction);
+  $('notice').textContent = 'Procesando…';
+  $('receipt').hidden = true;
+  updateControls();
+  let result;
+  try {
+    result = await api('/transactions', post(transaction));
+  } catch (err) {
+    const retry = !err.status || err.status === 429 || err.status >= 500;
+    if (!retry && err.status !== 401) remember(null);
+    $('notice').textContent = retry ? 'Operación pendiente de confirmar.' : '';
+    if (err.status !== 401) {
+      showProblem('No pudimos completar la operación', err.message, transaction, retry);
+    }
+    return;
+  }
+  remember(null);
+  $('notice').textContent = '';
+  if (result.status === 'CONFIRMED') {
+    showReceipt(transaction);
+    await balance();
+  } else {
+    showProblem(statusLabels[result.status] || 'La operación fue rechazada',
+      rejectionReasons[result.status] || 'El banco rechazó la operación. Consulta con soporte si el problema continúa.',
+      transaction);
+  }
+  await refreshHistory();
+}
+
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  if (busy || !accountId) return;
+  busy = true;
+  updateControls();
+  try {
+    if (pending) {
+      await send(pending);
+      return;
+    }
+
+    const raw = $('amount').value.trim().replace(',','.');
+    if (!/^\d{1,12}(\.\d{1,2})?$/.test(raw) || Number(raw) <= 0) {
+      showProblem('Monto inválido', 'Ingresa un monto mayor a $0 con hasta dos decimales.');
+      return;
+    }
+    const transaction = {
+      operation:mode, account:accountId, amount_cents:Math.round(Number(raw)*100),
+      idempotency_key:crypto.randomUUID()
+    };
+    if (mode === 'transfer') {
+      const to = await api('/recipient', post({phone:$('dest').value}));
+      if (to.account === accountId) {
+        showProblem('Destinatario inválido', 'El celular ingresado pertenece a tu propia cuenta.');
+        return;
+      }
+      transaction.destination = to.account;
+      names[to.account] = to.name;
+    }
+    await send(transaction);
+  } catch (err) {
+    if (err.status !== 401) showProblem('No pudimos preparar la operación', err.message);
+  } finally {
+    busy = false;
+    updateControls();
+  }
+};
+
+$('retry').onclick = () => {
+  $('problem').close();
+  $('form').requestSubmit();
+};
+
+$('extract').onclick = async event => {
+  event.preventDefault();
+  try {
+    const response = await request('/history.csv');
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'BPUT-movimientos.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  } catch (err) {
+    if (err.status !== 401) showProblem('No pudimos descargar tu extracto',err.message);
+  }
+};
+
+$('logout').onclick = async () => {
+  try {
+    await request('/auth/logout',{method:'POST'});
+    location.replace('/');
+  } catch (err) {
+    if (err.status !== 401) showProblem('No pudimos cerrar tu sesión', err.message);
+  }
+};
+
+async function start() {
+  updateControls();
+  try {
+    const profile = await api('/auth/me');
+    accountId = profile.account;
+    names[accountId] = profile.name;
+    $('greeting').textContent = 'Hola, '+profile.name;
+    $('owner').textContent = profile.name;
+    pending = JSON.parse(sessionStorage.getItem('bput-pending:'+accountId));
+    select(pending?.operation || mode);
+    if (pending) {
+      $('amount').value = (pending.amount_cents/100).toFixed(2);
+      $('notice').textContent = 'Operación pendiente de confirmar.';
+      showProblem('Operación pendiente', 'Falta la confirmación del banco. Puedes reintentar con la misma referencia.',
+        pending, true);
+    }
+    balance();
+    refreshHistory();
+    setInterval(balance,4000);
+  } catch (err) {
+    if (err.status !== 401) showProblem('No pudimos abrir tu billetera',err.message);
+  }
+}
+start();
+</script></html>

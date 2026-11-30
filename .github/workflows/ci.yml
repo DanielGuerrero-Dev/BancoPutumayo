@@ -1,0 +1,14 @@
+name: Banco Putumayo CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait
+      - shell: pwsh
+        run: ./scripts/demo.ps1 all
+      - if: always()
+        run: docker compose down -v

@@ -1,0 +1,211 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Centro de control · Banco Putumayo</title><meta name="application-name" content="Banco Putumayo"><meta name="description" content="Impulsando el sur, construyendo futuro">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#192f2b;font:16px "Segoe UI",sans-serif}header{background:#183733;color:white;padding:2rem max(5%,calc((100vw - 1200px)/2))}h1{margin:.2rem 0}main{max-width:1240px;margin:auto;padding:1rem 2%}section{background:white;border:1px solid #d4ded8;border-radius:12px;padding:1rem;margin:1rem 0}#nodes,.controls{display:flex;gap:.6rem;flex-wrap:wrap}.card{padding:.8rem;border-left:4px solid #178558;background:#edf6f0;flex:1;min-width:150px}.down{border-color:#ac342f;background:#fff0ef}small{display:block;margin-top:.5rem}button{font:inherit;background:#fff;border:1px solid #829b90;color:#183733;padding:.45rem .8rem;border-radius:6px;cursor:pointer}button:hover{background:#e4f2e9}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere}meter{width:55%;margin:0 1em}summary{cursor:pointer}h2{font-size:1.25rem}
+:root{--forest:#174d42;--lime:#daefb7;--line:#d0ddd6}body{color:#16372f;background:#f2f5f0}header{background:linear-gradient(112deg,#092e29,#185b47);padding:23px max(4%,calc((100vw - 1170px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header a{color:#ddf5bb;font-size:14px}header h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.055em}header small{letter-spacing:.15em;color:#cae4ce}main{max-width:1210px}section{border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 16px -14px #214d39}h2{letter-spacing:-.03em;margin:0 0 12px}.card{border-radius:9px;font-weight:650;font-size:14px}.card small{font-weight:400}button:focus-visible,a:focus-visible{outline:3px solid #f1ad48;outline-offset:3px}.route{background:linear-gradient(112deg,#163d36,#285b43);color:#f4f9ed}.route h2{font-size:27px}.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hop{padding:12px 16px;border:1px solid #99bdab66;border-radius:10px;font-weight:650}.activehop{color:#173e31;background:#d8edaa;box-shadow:0 4px 0 #93aa70}.route p{margin:12px 0 0}.twocol{display:grid;grid-template-columns:3fr 2fr;gap:14px}.twocol section{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#4b695c}.mono{font-family:Consolas,monospace}details{padding:8px 0}meter{accent-color:#187754}#controls p{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.route.flash .activehop{animation:pulse .65s ease-out}@keyframes pulse{from{transform:translateY(-4px);box-shadow:0 8px 18px #b6e88988}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:780px){.twocol{grid-template-columns:1fr}.hop{padding:8px}.flow{gap:5px}main{padding:10px}section{padding:15px}header{flex-wrap:wrap}}
+button{box-shadow:0 3px 0 #718c78,0 6px 12px -7px #173e39;transition:transform .16s,box-shadow .16s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 #718c78,0 8px 14px -7px #173e39}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #718c78}
+@media(prefers-reduced-motion:reduce){button,.card,.scene{transition:none!important;animation:none!important}}
+.mono{overflow-wrap:anywhere}.twocol>*{min-width:0}
+header{background:linear-gradient(90deg,#0c332b 24%,#194b3bd4 66%,#163f31b0),url('/media/cards/back') center 50%/cover}
+.lab-grid,.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.lab-card,.scenario-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f6f8f3}
+.lab-card h3,.scenario-card h3{margin:0 0 6px;font-size:16px}.lab-card p,.scenario-card p{margin:0 0 12px;color:#486459;font-size:14px;line-height:1.4}
+.lab-card .controls{align-items:start}.scenario-card{display:flex;flex-direction:column}.scenario-card p{flex:1}.scenario-card button{align-self:flex-start}
+.scenario-card button,.primary-run{background:#185b46;color:#fff;border-color:#185b46}.scenario-card button:hover{background:#123f34}
+.section-copy{color:#526e62;font-size:14px;margin:0 0 15px}#feedback{margin:12px 0 0;color:#214e3d;min-height:1.2em;font-weight:650}
+.result-summary{border-bottom:1px solid var(--line);padding:10px 0}.result-status{font-weight:700}.result-status.pass{color:#1c6748}.result-status.fail{color:#9a3129}
+.metrics-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.metrics-summary div{padding:8px 10px;background:#f1f6f0;border-radius:7px}.metrics-summary dt{font-size:13px;color:#456053}.metrics-summary dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}
+.events-list{list-style:none;margin:0;padding:0}.events-list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+</style><header><div><small>Banco Putumayo / Operaciones</small><h1>Centro de control</h1></div><button id="logout">Salir</button></header><main>
+<section class="route" id="route"><h2>Ruta de la última operación</h2><div class="flow"><span class="hop">Gateway</span> → <span id="hop" class="hop activehop">Esperando tráfico</span> → <span id="storage-hop" class="hop">Estado · SQLite</span></div><p id="explain" role="status"></p><p id="reference" class="mono"></p></section>
+<div class="twocol"><section><h2>Disponibilidad</h2><div id="nodes"></div></section><section><h2>Distribución de tráfico</h2><div id="traffic"></div></section></div>
+<section><h2>Operaciones recientes</h2><div class="scroll"><table><thead><tr><th>Hora</th><th>Referencia</th><th>Operación</th><th>Cuenta</th><th>Worker</th><th>Decisión</th><th>Latencia</th></tr></thead><tbody id="rows"></tbody></table></div></section><section>
+  <h2>Controles de demostración</h2>
+  <p class="section-copy">Cambia un servicio y envía una operación desde la billetera. Recupera los workers antes de iniciar una prueba ATAM.</p>
+  <div id="controls" class="lab-grid"></div>
+  <p id="controlFeedback" role="status"></p>
+</section>
+<section>
+  <h2>Escenarios ATAM</h2>
+  <p class="section-copy">Cada prueba genera sus propias operaciones. Abre el resultado para ver qué midió y si cumplió el criterio.</p>
+  <div id="scenarios" class="scenario-grid"></div>
+  <p role="status" id="feedback"></p>
+</section>
+<section>
+  <h2>Resultados de las pruebas</h2>
+  <div id="results"></div>
+</section>
+<section>
+  <h2>Eventos recientes</h2>
+  <ul id="events" class="events-list"></ul>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+const base=/^\/operaciones(?:\/|$)/.test(location.pathname)?'/operaciones':'';
+$('logout').onclick=async()=>{try{await request('/auth/logout','POST');location.replace(base+'/')}catch(e){$('feedback').textContent=e.message}};
+
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+const scenarios = {
+  load:['Carga de 500 operaciones','Comprueba el reparto entre los workers y el tiempo que tarda el 95 % de las operaciones.'],
+  failover:['Caída de un worker','Interrumpe A durante el tráfico y mide cuánto tarda B en confirmar otra operación.'],
+  degradation:['Worker lento','A tarda 3 segundos. Observa si el gateway reintenta en B y cada operación se registra una vez.'],
+  'workers-down':['Caída de ambos workers','Comprueba que la operación queda sin confirmar y que el reintento usa la misma referencia.'],
+  'state-unavailable':['Caída del servicio de estado','Los workers responden, pero falta el servicio que registra los movimientos. Observa qué ocurre al recuperarlo.'],
+  recovery:['Restauración','Crea y restaura un respaldo. Compara los saldos esperados con los restaurados.']
+};
+const serviceNames = {
+  'worker-node-a':'Worker A', 'worker-node-b':'Worker B', gateway:'Gateway',
+  'state-backup-service':'Servicio de estado', 'monitor-atam-service':'Monitor'
+};
+const scenarioName = name => scenarios[name]?.[0] || name;
+const serviceName = name => serviceNames[name] || name;
+const yesNo = value => value ? 'Sí' : 'No';
+const number = (value,digits=0) => Number(value).toLocaleString('es-CO',{maximumFractionDigits:digits});
+const ms = value => value == null ? 'Sin medición' : number(value,1)+' ms';
+const seconds = value => value == null ? 'Sin medición' : number(value,3)+' s';
+const resultFields = {
+  load: m=>[['Confirmadas',m.confirmed],['Latencia p95',ms(m.p95_ms)],['Worker A',m.distribution?.['worker-node-a']||0],['Worker B',m.distribution?.['worker-node-b']||0]],
+  failover: m=>[['Operaciones exitosas',number(m.success_rate*100,2)+' %'],['Recuperación',seconds(m.rto_s)],['Duplicadas',m.duplicates],['Perdidas',m.lost]],
+  degradation: m=>[['Confirmadas',m.confirmed],['Reintentadas en B',m.rerouted],['Aplicadas una sola vez',yesNo(m.exactly_once)]],
+  'workers-down': outageFields,
+  'state-unavailable': outageFields,
+  recovery: m=>[['Saldos coinciden',yesNo(JSON.stringify(m.expected_cents)===JSON.stringify(m.actual_cents))],['Integridad verificada',yesNo(m.integrity)]]
+};
+function outageFields(data) {
+  return [['Respuesta durante la caída',data.outage_http_status ?? 'Sin respuesta'],
+    ['Registrada durante la caída',yesNo(data.committed_during_outage)],
+    ['Reintento confirmado',yesNo(data.retry_status==='CONFIRMED')],['Integridad verificada',yesNo(data.integrity)]];
+}
+let previous='';
+function renderRoute(data){
+ const g=data.services.gateway, snapshot=g?.metrics||{}, recent=snapshot.recent||[], r=recent.at(-1);
+ if(!g?.ok||!r){$('hop').textContent=g?.ok?'Esperando tráfico':'Sin telemetría';$('explain').textContent=g?.ok?'Envía una operación desde la billetera.':'Esperando conexión con el gateway.';$('storage-hop').textContent='Estado · SQLite';$('reference').textContent='';$('rows').replaceChildren();previous='';return}
+ const label=n=>n?n.replace('worker-node-','Worker ').toUpperCase():'—';
+ const ops={deposit:'Depósito',withdraw:'Retiro',transfer:'Transferencia'};
+ $('hop').textContent=r.attempts.map(label).join(' → ')||'Sin workers disponibles';
+ $('storage-hop').textContent=r.node?'Estado · SQLite':'Sin confirmación';
+ $('explain').textContent=r.status==='UNAVAILABLE'
+    ?'La operación quedó sin confirmar · HTTP 503.'
+    :r.attempts.length>1?'Reintento automático. El primer intento falló y el gateway obtuvo respuesta de '+label(r.node)+'.':r.available.length===1?'Continuidad con un solo nodo. '+label(r.node)+' atendió esta solicitud mientras su par estaba fuera de rotación.':'Reparto activo-activo. El gateway envió esta solicitud a '+label(r.node)+'.';
+ $('reference').textContent=r.status+' · '+r.key;
+ if(previous!==String(r.time)){previous=String(r.time);$('route').classList.remove('flash');void $('route').offsetWidth;$('route').classList.add('flash')}
+ $('rows').replaceChildren(...recent.slice(-8).reverse().map(t=>{const tr=document.createElement('tr');for(const v of [new Date(t.time*1000).toLocaleTimeString(),t.key.slice(0,8),ops[t.operation],t.account+(t.destination?' → '+t.destination:''),label(t.node),t.status,t.ms+' ms'])tr.append(element('td',v));return tr}))
+}
+function action(path,label) {
+  const button = element('button',label);
+  button.type = 'button';
+  button.dataset.path = path;
+  return button;
+}
+
+function controlCard(name,copy,actions) {
+  const card = element('div','');
+  card.className = 'lab-card';
+  const controls = element('div','');
+  controls.className = 'controls';
+  for (const [route,label] of actions) controls.append(action('/control/'+name+'/'+route,label));
+  card.append(element('h3',serviceName(name)),element('p',copy),controls);
+  $('controls').append(card);
+}
+
+for (const node of ['worker-node-a','worker-node-b']) {
+  controlCard(node,'Simula una caída o añade 2,5 segundos de espera. Recuperar devuelve el nodo a su estado normal.',
+    [['fail','Simular caída'],['degrade','Degradar 2,5 s'],['recover','Recuperar']]);
+}
+controlCard('state-backup-service','Guarda una copia de SQLite. Recuperar estado vuelve a habilitar el servicio después de una caída simulada.',
+  [['backup','Crear respaldo'],['recover','Recuperar estado']]);
+
+for (const [name,[title,copy]] of Object.entries(scenarios)) {
+  const card = element('div','');
+  card.className = 'scenario-card';
+  const button = action('/atam/run/'+name,'Ejecutar prueba');
+  button.setAttribute('aria-label','Ejecutar '+title);
+  card.append(element('h3',title), element('p',copy), button);
+  $('scenarios').append(card);
+}
+
+async function request(path,method='GET') {
+  const response = await fetch(base+path,{method});
+  if (response.status === 401) {
+    location.replace(base+'/');
+    throw Error('Sesión finalizada');
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(()=>({}));
+    throw Error(data.detail || 'El monitor no recibió una respuesta válida.');
+  }
+  return response.json();
+}
+
+async function results(expandLatest=false) {
+  const rows = await request('/atam/results');
+  $('results').replaceChildren();
+  if (!rows.length) $('results').textContent = 'Aún no hay resultados.';
+  for (const [index,row] of rows.slice(0,15).entries()) {
+    const detail = document.createElement('details');
+    detail.className = 'result-summary';
+    detail.open = expandLatest && index === 0;
+    const label = element('span',row.verdict === 'PASS' ? 'PASS · Cumple' : 'FAIL · No cumple');
+    label.className = 'result-status '+(row.verdict === 'PASS' ? 'pass' : 'fail');
+    const summary = document.createElement('summary');
+    summary.append(label,' · '+scenarioName(row.scenario)+' · '+new Date(row.time*1000).toLocaleTimeString());
+    detail.append(summary,element('p',row.expected));
+    const metrics = row.metrics || {};
+    const fields = resultFields[row.scenario];
+    if (metrics.error) detail.append(element('p',metrics.error));
+    else if (fields) {
+      const list = document.createElement('dl');
+      list.className = 'metrics-summary';
+      for (const [name,value] of fields(metrics)) {
+        const cell = document.createElement('div');
+        cell.append(element('dt',name),element('dd',value ?? '—'));
+        list.append(cell);
+      }
+      detail.append(list);
+    }
+    const technical = document.createElement('details');
+    technical.append(element('summary','Ver datos técnicos'),element('pre',JSON.stringify(row,null,2)));
+    detail.append(technical);
+    $('results').append(detail);
+  }
+}
+
+document.addEventListener('click',async event=>{
+  const button = event.target.closest('button[data-path]');
+  if (!button) return;
+  const path = button.dataset.path;
+  const controls = document.querySelectorAll('button[data-path]');
+  controls.forEach(item=>item.disabled=true);
+  const scenario = path.startsWith('/atam/run/');
+  const feedback = $(scenario ? 'feedback' : 'controlFeedback');
+  feedback.textContent = 'Ejecutando…';
+  try {
+    const result = await request(path,'POST');
+    if (scenario) {
+      feedback.textContent = scenarioName(result.scenario)+' · '+result.verdict;
+      await results(true);
+    } else {
+      const [, ,service, command] = path.split('/');
+      const label = serviceName(service);
+      if (result.backup_id) feedback.textContent = 'Respaldo guardado · '+result.backup_id;
+      else if (command === 'fail') feedback.textContent = label+' · Caída simulada.';
+      else if (command === 'degrade') feedback.textContent = label+' · Demora de 2,5 s aplicada.';
+      else feedback.textContent = label+' · Recuperación solicitada.';
+    }
+  } catch (err) {
+    feedback.textContent = err.message;
+  } finally {
+    controls.forEach(item=>item.disabled=false);
+  }
+});
+async function poll(){try{const data=await request('/status');renderRoute(data);$('nodes').replaceChildren(...Object.entries(data.services).map(([name,s])=>{
+ const card=element('div',name);card.className='card'+(s.ok?'':' down');card.append(element('small',s.ok?'Disponible':'Sin respuesta'));return card}));
+ const counts=data.services.gateway?.metrics?.traffic||{};const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ $('traffic').replaceChildren(...Object.entries(counts).map(([name,n])=>{const row=element('p',name);const bar=document.createElement('meter');bar.max=1;bar.value=n/(total||1);row.append(bar,n+' ('+Math.round(bar.value*100)+' %)');return row}));
+ if(!data.events.length){$('events').replaceChildren(element('li','Aún no se han detectado cambios.'));return}
+ $('events').replaceChildren(...data.events.slice(-12).reverse().map(e=>element('li',new Date(e.time*1000).toLocaleTimeString()+' · '+serviceName(e.node)+' · '+(e.event==='failover'?'Reintento hacia este nodo':e.event))));
+ }catch(e){renderRoute({services:{}});$('traffic').replaceChildren();$('nodes').textContent='Monitor sin respuesta'}finally{setTimeout(poll,1000)}}poll();results().catch(e=>$('feedback').textContent=e.message);
+</script></html>
+

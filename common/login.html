@@ -1,0 +1,143 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acceso · Banco Putumayo</title><meta name="application-name" content="Banco Putumayo"><meta name="description" content="Impulsando el sur, construyendo futuro"><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7ef;color:#122e28;font:16px "Segoe UI",system-ui,sans-serif}main{min-height:100svh;display:grid;grid-template-columns:1.13fr 1fr}.art{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 60%,#426f54,transparent 55%),linear-gradient(145deg,#032a25,#174a3a 73%,#244e3e);color:#edffdb;min-height:480px;padding:clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}.brand{font-size:28px;font-weight:750;letter-spacing:-1.7px}.mark{display:inline-block;width:27px;height:20px;background:repeating-linear-gradient(118deg,currentColor 0 5px,transparent 6px 9px);margin-right:8px}.scene{position:absolute;inset:18% 0 13%;display:grid;place-items:center;perspective:850px;z-index:-1}.plate{grid-area:1/1;width:min(65%,370px);aspect-ratio:1.58;border-radius:20px;transform:rotateY(-24deg) rotateX(18deg) rotateZ(-19deg);box-shadow:1px 2px #aec79a,3px 5px #395840,8px 16px 20px #001d2480,35px 45px 60px #001f1790;background:repeating-radial-gradient(ellipse at 90% 125%,transparent 0 9px,#efffd94a 10px,transparent 12px),linear-gradient(110deg,#b5d28e,#eeface 43%,#94ba87 78%,#e4facd);color:#184936;padding:8%;display:flex;flex-direction:column;justify-content:space-between;animation:float 8s ease-in-out infinite alternate}.rear{translate:8% -25%;rotate:12deg;background:linear-gradient(135deg,#689a83,#183e34 50%,#98cbab);border:1px solid #75ac84}.plate b{font-size:clamp(22px,3vw,40px);letter-spacing:-2px}.chip{width:34px;height:26px;border:1px solid #70813c;border-radius:5px;background:repeating-linear-gradient(0deg,transparent 0 7px,#98924d 8px),linear-gradient(115deg,#b5a852,#fff2a9,#a69d50)}.caption{font:italic clamp(32px,4.3vw,68px) Georgia,serif;line-height:1;letter-spacing:-.055em;margin:0}.side{display:grid;place-items:center;padding:40px 8%}.form{width:100%;max-width:365px}.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:12px;font-weight:750;color:#477363}h1{font-size:clamp(35px,4vw,54px);letter-spacing:-.065em;line-height:1.04;margin:14px 0 30px}label{display:block;font-weight:600;margin:17px 0 7px}input,button{font:inherit;border-radius:10px;padding:13px;width:100%}input{background:#fffef9;border:1px solid #a8bcb1}button{border:0;color:white;background:#164d3a;font-weight:700;margin-top:22px;cursor:pointer}button:hover{background:#0b392d}:focus-visible{outline:3px solid #cd8d22;outline-offset:3px}details{font-size:14px;color:#4c695d;margin-top:20px}summary{cursor:pointer}a{color:#285c48}#error{color:#993526}@keyframes float{to{transform:translateY(-8px) rotateY(-17deg) rotateX(15deg) rotateZ(-16deg)}}@media(prefers-reduced-motion:reduce){.plate{animation:none}}@media(max-width:720px){main{grid-template-columns:1fr}.art{min-height:205px;padding:22px}.scene{inset:8% -32% 10% 26%;scale:.78}.plate{max-width:190px;padding:16px}.caption{max-width:43%;font-size:30px}.side{padding:28px 8%}.brand{font-size:24px}}
+
+button{box-shadow:0 3px 0 #718c78,0 6px 12px -7px #173e39;transition:transform .16s,box-shadow .16s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 #718c78,0 8px 14px -7px #173e39}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #718c78}
+@media(prefers-reduced-motion:reduce){button,.card,.scene{transition:none!important;animation:none!important}}
+
+.scene{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
+.plate{background:repeating-linear-gradient(130deg,#ffffff09 0 1px,transparent 1px 4px),linear-gradient(145deg,#81ad8d,#31654c 45%,#193b31);border:3px solid #729c79;color:#e7f2ce;outline:1px dashed #aac0a1;outline-offset:-10px}
+.plate:not(.rear):after{content:"";position:absolute;right:-3px;top:40%;width:24%;height:22%;border-radius:14px 0 0 14px;background:radial-gradient(circle at 26% 50%,#faf3aa 0 4px,#9f873e 5px,transparent 7px),linear-gradient(120deg,#51735a,#143c2d);box-shadow:0 3px 5px #071e1a88}
+.rear{filter:brightness(1.28)}.coin{display:none;place-items:center;width:min(52%,250px);aspect-ratio:1;border-radius:50%;border:8px ridge #edc974;color:#fff0aa;background:repeating-radial-gradient(circle,#0000 0 8px,#6e52172e 9px 10px),linear-gradient(130deg,#745028,#f0ce77 30%,#a77b32 50%,#ffe99d 78%,#b28d44);font:italic bold clamp(60px,10vw,140px) Georgia;text-shadow:2px 3px #82602a,-1px -1px #fff8bd;box-shadow:inset 0 0 0 5px #c69a48,inset 0 0 0 8px #eed48a,7px 3px #856323,12px 5px #b78d44,20px 22px 25px #102c22aa;transform:rotateY(-20deg) rotateZ(-12deg)}
+.registering .plate{display:none}.registering .coin{display:grid;animation:coinfloat 5s ease-in-out infinite alternate}.registering.done .coin{animation:mint .75s ease-out forwards}
+@keyframes mint{from{transform:rotateY(-20deg)}to{transform:rotateY(340deg)}}@keyframes coinfloat{to{transform:translateY(-9px) rotateY(20deg) rotateZ(-7deg)}}
+.switch{background:transparent;color:#245542;border:1px solid #9ab3a1;margin:10px 0}.form [hidden]{display:none}@media(prefers-reduced-motion:reduce){.registering .coin,.registering.done .coin{animation:none}}
+.art .scene{inset:16% 0 7%}.art .brand{z-index:1}@media(max-width:720px){.art .scene{inset:3% -10% 1% 10%;scale:.84}}#error[data-state="success"]{color:#16563c}
+.scene .plate{padding:0;aspect-ratio:1.62;border:0;outline:0;border-radius:5%;width:min(70%,420px)}
+.scene .front{background:url('/media/cards/front') center/120.4% 109.7%}
+.scene .rear{background:url('/media/cards/back') center/cover;filter:none}
+.scene .plate:not(.rear):after{display:none}
+@media(max-width:720px){.scene .plate{max-width:215px}}
+</style><main><section class="art"><div class="brand"><i class="mark"></i>Banco Putumayo</div><div class="scene" aria-hidden="true"><div class="coin">B</div><div class="plate rear"></div><div class="plate front"></div></div></section><section class="side"><form class="form" novalidate><div class="eyebrow" id="role">Billetera personal</div><h1>Inicia sesión</h1><div id="nameBox" hidden><label for="name">Tu nombre</label><input id="name" maxlength="64" autocomplete="name"></div><label id="userLabel" for="user">Celular</label><input id="user" autocomplete="username" required><label for="password">Contraseña</label><input type="password" id="password" autocomplete="current-password" required><button id="go">Ingresar →</button><button type="button" class="switch" id="switch">Crear mi billetera</button><p id="error" role="status"></p></form></section></main>
+<script>
+const eng = '__MAREA_ROLE__' === 'monitor';
+const localAdmin = '__MAREA_LOGIN_KIND__' === 'user';
+const el = id => document.getElementById(id);
+const base = eng && /^\/operaciones(?:\/|$)/.test(location.pathname) ? '/operaciones' : '';
+let signup = false;
+
+function status(message, success = false) {
+  el('error').textContent = message;
+  el('error').dataset.state = success ? 'success' : 'error';
+}
+
+function render() {
+  document.body.classList.toggle('registering',signup);
+  el('role').textContent = eng ? 'Centro de control' : 'Impulsando el sur, construyendo futuro';
+  document.querySelector('h1').textContent = signup ? 'Crea tu billetera' : 'Inicia sesión';
+  document.title = (signup ? 'Registro' : 'Acceso')+' · Banco Putumayo';
+  el('nameBox').hidden = !signup;
+  el('name').required = signup;
+  el('userLabel').textContent = localAdmin ? 'Usuario' : 'Número de celular';
+  el('user').type = localAdmin ? 'text' : 'tel';
+  el('user').inputMode = localAdmin ? 'numeric' : 'tel';
+  el('password').autocomplete = signup ? 'new-password' : 'current-password';
+  el('password').minLength = signup ? 8 : 1;
+  el('go').textContent = signup ? 'Crear cuenta →' : 'Ingresar →';
+  el('switch').hidden = eng;
+  el('switch').textContent = signup ? 'Ya tengo una cuenta' : 'Crear mi billetera';
+  status('');
+}
+el('switch').onclick = () => {
+  signup = !signup;
+  render();
+  el(signup ? 'name' : 'user').focus();
+};
+
+const scene = document.querySelector('.scene');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelector('.art').onpointermove = event => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    scene.style.setProperty('--ry', ((event.clientX-rect.left)/rect.width-.5)*18+'deg');
+    scene.style.setProperty('--rx', (.5-(event.clientY-rect.top)/rect.height)*12+'deg');
+  };
+}
+
+function validate(name, user, password) {
+  if (signup && !name) return ['name','Escribe tu nombre para crear tu cuenta.'];
+  if (localAdmin && !user) return ['user','Ingresa tu usuario para continuar.'];
+  const phone = user.replace(/[ ()-]/g,'').replace(/^\+57/,'');
+  if (!localAdmin && !/^3\d{9}$/.test(phone)) {
+    return ['user','Ingresa un celular de 10 dígitos que empiece por 3.'];
+  }
+  if (signup && password.length < 8) return ['password','La contraseña debe tener al menos 8 caracteres.'];
+  if (!password) return ['password','Ingresa tu contraseña para continuar.'];
+  if (password.length > 128) return ['password','La contraseña puede tener hasta 128 caracteres.'];
+  return null;
+}
+
+async function submitRequest(user, name, password) {
+  let response;
+  try {
+    response = await fetch(base+(signup ? '/auth/register' : '/auth/login'), {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(signup ? {name,phone:user,password} : {user,password})
+    });
+  } catch {
+    throw Error(navigator.onLine
+      ? 'No recibimos respuesta del banco. Intenta de nuevo en unos instantes.'
+      : 'No tienes conexión a internet. Vuelve a conectarte e inténtalo de nuevo.');
+  }
+  if (response.ok) return;
+  const body = await response.json().catch(() => ({}));
+  if (typeof body.detail === 'string' && response.status < 500) throw Error(body.detail);
+  if (response.status === 422) throw Error('Alguno de los datos tiene un formato inválido. Revisa los campos e inténtalo de nuevo.');
+  throw Error('El servicio de cuentas no está disponible en este momento. Inténtalo más tarde.');
+}
+
+document.querySelector('form').onsubmit = async event => {
+  event.preventDefault();
+  if (el('go').disabled) return;
+  const user = el('user').value.trim();
+  const name = el('name').value.trim();
+  const password = el('password').value;
+  const invalid = validate(name,user,password);
+  if (invalid) {
+    status(invalid[1]);
+    el(invalid[0]).focus();
+    return;
+  }
+  el('go').disabled = el('switch').disabled = true;
+  status('');
+  try {
+    await submitRequest(user,name,password);
+    if (signup) {
+      document.body.classList.add('done');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        await new Promise(resolve => setTimeout(resolve,750));
+      }
+      signup = false;
+      document.body.classList.remove('done');
+      el('password').value = '';
+      el('name').value = '';
+      history.replaceState(null,'',base+'/login');
+      render();
+      status('Tu cuenta está lista. Inicia sesión con tu celular y contraseña.',true);
+      el('password').focus();
+    } else {
+      location.replace(base+'/');
+    }
+  } catch (err) {
+    status(err.message);
+  } finally {
+    el('go').disabled = el('switch').disabled = false;
+  }
+};
+render();
+if (sessionStorage.getItem('bput-session-ended')) {
+  sessionStorage.removeItem('bput-session-ended');
+  status('Tu sesión terminó. Vuelve a iniciar sesión.');
+}
+</script></html>

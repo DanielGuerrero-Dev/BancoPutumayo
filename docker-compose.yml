@@ -1,0 +1,178 @@
+# Banco Putumayo (BPUT). Sistema distribuido de transacciones - 5 microservicios, Activo-Activo en workers.
+# Arranque: docker compose up --build
+# Gateway: http://localhost:8000   Panel de monitoreo: http://localhost:8004
+
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  environment: &common-env
+    PYTHONUNBUFFERED: "1"
+    LOG_LEVEL: "INFO"
+    MAREA_PUBLISHED: "${MAREA_PUBLISHED:-0}"
+
+services:
+  # ---------------------------------------------------------------- 4. Estado
+  state-backup-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: state-backup-service
+    command: ["uvicorn", "state_backup.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    <<: *service-defaults
+    environment:
+      <<: *common-env
+      SERVICE_NAME: state-backup-service
+      PORT: "8003"
+      DATA_DIR: /data
+      MAREA_CLIENT_PASSWORD: "${MAREA_CLIENT_PASSWORD:-}"
+      BACKUP_INTERVAL_S: "30"
+      BACKUP_RETENTION: "5"
+    ports:
+      - "127.0.0.1:8003:8003"
+    volumes:
+      - state_data:/data
+      - service_auth:/run/marea
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ------------------------------------------------------------ 2. Worker A
+  worker-node-a:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: worker-node-a
+    command: ["uvicorn", "worker.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    <<: *service-defaults
+    environment:
+      <<: *common-env
+      SERVICE_NAME: worker-node-a
+      NODE_ID: worker-node-a
+      PORT: "8001"
+      STATE_URL: http://state-backup-service:8003
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - service_auth:/run/marea:ro
+    depends_on:
+      state-backup-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ------------------------------------------------------------ 3. Worker B
+  worker-node-b:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: worker-node-b
+    command: ["uvicorn", "worker.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    <<: *service-defaults
+    environment:
+      <<: *common-env
+      SERVICE_NAME: worker-node-b
+      NODE_ID: worker-node-b
+      PORT: "8002"
+      STATE_URL: http://state-backup-service:8003
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - service_auth:/run/marea:ro
+    depends_on:
+      state-backup-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ---------------------------------------------------------------- 1. Gateway
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gateway
+    command: ["uvicorn", "gateway.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    <<: *service-defaults
+    environment:
+      <<: *common-env
+      SERVICE_NAME: gateway
+      PORT: "8000"
+      WORKER_NODES: "worker-node-a=http://worker-node-a:8001,worker-node-b=http://worker-node-b:8002"
+      STATE_URL: http://state-backup-service:8003
+      MONITOR_URL: http://monitor-atam-service:8004
+      HEALTH_INTERVAL_S: "1"
+      FAIL_THRESHOLD: "2"
+      RECOVER_THRESHOLD: "2"
+      REQUEST_TIMEOUT_S: "2"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - service_auth:/run/marea:ro
+    depends_on:
+      worker-node-a:
+        condition: service_healthy
+      worker-node-b:
+        condition: service_healthy
+      state-backup-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ------------------------------------------------------ 5. Monitor + ATAM
+  monitor-atam-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monitor-atam-service
+    command: ["uvicorn", "monitor_atam.main:app", "--host", "0.0.0.0", "--port", "8004"]
+    <<: *service-defaults
+    environment:
+      <<: *common-env
+      SERVICE_NAME: monitor-atam-service
+      MAREA_ENGINEER_PHONE: "${MAREA_ENGINEER_PHONE:-}"
+      MAREA_ENGINEER_PASSWORD: "${MAREA_ENGINEER_PASSWORD:-}"
+      PORT: "8004"
+      GATEWAY_URL: http://gateway:8000
+      STATE_URL: http://state-backup-service:8003
+      WORKER_A_URL: http://worker-node-a:8001
+      WORKER_B_URL: http://worker-node-b:8002
+      POLL_INTERVAL_S: "1"
+      RESULTS_DIR: /results
+    ports:
+      - "127.0.0.1:8004:8004"
+    volumes:
+      - atam_results:/results
+      - service_auth:/run/marea:ro
+    depends_on:
+      gateway:
+        condition: service_healthy
+      worker-node-a:
+        condition: service_healthy
+      worker-node-b:
+        condition: service_healthy
+      state-backup-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  service_auth:
+  state_data:
+  atam_results:
