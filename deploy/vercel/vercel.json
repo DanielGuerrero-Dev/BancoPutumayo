@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "https://allocated-settle-decisions-phd.trycloudflare.com/"
+      "destination": "https://reduced-journals-consultation-seniors.trycloudflare.com/"
     },
     {
       "source": "/:path*",
-      "destination": "https://allocated-settle-decisions-phd.trycloudflare.com/:path*"
+      "destination": "https://reduced-journals-consultation-seniors.trycloudflare.com/:path*"
     }
   ]
 }
